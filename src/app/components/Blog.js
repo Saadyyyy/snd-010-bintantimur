@@ -9,6 +9,12 @@ const Blog = () => {
   const [isAutoSliding, setIsAutoSliding] = useState(true);
   const intervalRef = useRef(null);
   
+  // Modal states for blog detail
+  const [selectedPost, setSelectedPost] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalLoading, setModalLoading] = useState(false);
+  const [modalError, setModalError] = useState(null);
+  
   const cardsPerSlide = 3;
 
   // Fetch posts from API
@@ -93,6 +99,72 @@ const Blog = () => {
     const wordCount = content.replace(/<[^>]*>/g, '').split(' ').length;
     return Math.ceil(wordCount / wordsPerMinute);
   };
+
+  // Get thumbnail URL helper
+  const getThumbnailUrl = (thumbnail) => {
+    if (!thumbnail) return '/image.png'; // default image
+    if (thumbnail.startsWith('http')) return thumbnail;
+    return thumbnail.startsWith('/') ? thumbnail : `/${thumbnail}`;
+  };
+
+  // Modal functions for blog detail
+  const openModal = async (post) => {
+    try {
+      setModalLoading(true);
+      setModalError(null);
+      setIsModalOpen(true);
+      
+      // Fetch full post data
+      const response = await fetch(`/api/posts?id=${post.id}`);
+      if (!response.ok) {
+        throw new Error('Gagal memuat detail artikel');
+      }
+      
+      const result = await response.json();
+      if (result.success && result.data) {
+        setSelectedPost(result.data);
+      } else {
+        throw new Error('Data artikel tidak ditemukan');
+      }
+    } catch (error) {
+      console.error('Error fetching post detail:', error);
+      setModalError(error.message);
+    } finally {
+      setModalLoading(false);
+    }
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedPost(null);
+    setModalError(null);
+    setModalLoading(false);
+  };
+
+  const handleModalClick = (e) => {
+    if (e.target === e.currentTarget) {
+      closeModal();
+    }
+  };
+
+  // Close modal with escape key
+  useEffect(() => {
+    const handleEscapeKey = (e) => {
+      if (e.key === 'Escape' && isModalOpen) {
+        closeModal();
+      }
+    };
+
+    if (isModalOpen) {
+      document.addEventListener('keydown', handleEscapeKey);
+      document.body.style.overflow = 'hidden';
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleEscapeKey);
+      document.body.style.overflow = 'unset';
+    };
+  }, [isModalOpen]);
 
   // Loading state
   if (loading) {
@@ -346,7 +418,10 @@ const Blog = () => {
                           </div>
                           
                           {/* Read more button - Full width dan stabil di bawah */}
-                          <button className="w-full group/btn inline-flex items-center justify-center px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
+                          <button 
+                            onClick={() => openModal(post)}
+                            className="w-full group/btn inline-flex items-center justify-center px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]"
+                          >
                             <span>Baca Selengkapnya</span>
                             <svg className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -380,6 +455,125 @@ const Blog = () => {
         )}
       </div>
 
+      {/* Modal Detail Blog */}
+      {isModalOpen && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
+          onClick={handleModalClick}
+        >
+          <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gray-600 rounded-full flex items-center justify-center">
+                  <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-900">Admin</p>
+                  {selectedPost && (
+                    <p className="text-xs text-gray-500">{formatDate(selectedPost.published_at || selectedPost.created_at)}</p>
+                  )}
+                </div>
+              </div>
+              
+              <button
+                onClick={closeModal}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
+              >
+                <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="overflow-y-auto max-h-[calc(90vh-120px)]">
+              {modalLoading ? (
+                // Loading State
+                <div className="flex items-center justify-center py-20">
+                  <div className="text-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
+                    <p className="text-gray-600">Memuat artikel...</p>
+                  </div>
+                </div>
+              ) : selectedPost ? (
+                // Article Content
+                <>
+                  {/* Featured Image - Always show with fallback */}
+                  <div className="aspect-video bg-gray-200 overflow-hidden">
+                    <img 
+                      src={getThumbnailUrl(selectedPost.thumbnail)} 
+                      alt={selectedPost.title || 'Artikel'}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.target.src = '/image.png';
+                      }}
+                    />
+                  </div>
+
+                  <div className="p-6">
+                    {/* Tags */}
+                    {selectedPost.tags && selectedPost.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {selectedPost.tags.map((tag, tagIndex) => (
+                          <span 
+                            key={tagIndex}
+                            className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-50 text-blue-700 border border-blue-200"
+                          >
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Title */}
+                    <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                      {selectedPost.title || 'Judul tidak tersedia'}
+                    </h1>
+
+                    {/* Meta Info */}
+                    <div className="flex items-center space-x-6 text-sm text-gray-500 mb-8 pb-6 border-b border-gray-200">
+                      <div className="flex items-center space-x-2">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z" />
+                        </svg>
+                        <span>{formatDate(selectedPost.published_at || selectedPost.created_at)}</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>{getReadingTime(selectedPost.content)} menit baca</span>
+                      </div>
+                    </div>
+
+                    {/* Content */}
+                    <div 
+                      className="prose prose-lg max-w-none text-gray-700 leading-relaxed"
+                      dangerouslySetInnerHTML={{ 
+                        __html: selectedPost.content || '<p>Konten tidak tersedia</p>' 
+                      }}
+                    />
+                  </div>
+                </>
+              ) : (
+                // Error State
+                <div className="flex items-center justify-center py-20">
+                  <div className="text-center">
+                    <svg className="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                    </svg>
+                    <p className="text-gray-600">Gagal memuat artikel</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* CSS Animations */}
       <style jsx>{`
         @keyframes fadeInUp {
@@ -391,6 +585,34 @@ const Blog = () => {
             opacity: 1;
             transform: translateY(0);
           }
+        }
+        
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+        
+        @keyframes slideUp {
+          from {
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        
+        .animate-fadeIn {
+          animation: fadeIn 0.3s ease-out;
+        }
+        
+        .animate-slideUp {
+          animation: slideUp 0.3s ease-out;
         }
         
         .line-clamp-2 {

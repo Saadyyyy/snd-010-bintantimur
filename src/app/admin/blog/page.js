@@ -133,7 +133,7 @@ export default function BlogPage() {
         ...formData,
         thumbnail: finalThumbnail,
         tags: formData.tags.length > 0 ? formData.tags : null,
-        status: action, // Set status berdasarkan button yang diklik
+        status: action === 'publish' ? 'published' : 'draft', // Set status berdasarkan button yang diklik
         published_at: action === 'publish' ? new Date().toISOString() : null
       };
 

@@ -23,7 +23,7 @@ export default function BlogPage() {
         setError(null);
         
         // Fetch data dari API posts
-        const response = await fetch('/api/posts?limit=50');
+        const response = await fetch('/api/posts?status=published&limit=50');
         
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);

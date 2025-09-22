@@ -16,17 +16,41 @@ export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
     const slug = searchParams.get('slug');
+    const id = searchParams.get('id');
     const page = parseInt(searchParams.get('page')) || 1;
     const limit = parseInt(searchParams.get('limit')) || 10;
     const offset = (page - 1) * limit;
 
-    // Jika ada slug, return post spesifik
-      if (slug) {
-        const posts = await query(
-          'SELECT * FROM posts WHERE slug = ?',
-          [slug]
-        );
-      
+    // Jika ada slug, return post spesifik berdasarkan slug
+    if (slug) {
+      const posts = await query(
+        'SELECT * FROM posts WHERE slug = ?',
+        [slug]
+      );
+    
+      if (posts.length === 0) {
+        return NextResponse.json({
+          error: 'Post not found'
+        }, { status: 404 });
+      }
+
+      const post = posts[0];
+      return NextResponse.json({
+        success: true,
+        data: {
+          ...post,
+          tags: post.tags ? (typeof post.tags === 'string' ? JSON.parse(post.tags) : post.tags) : []
+        }
+      });
+    }
+
+    // Jika ada id, return post spesifik berdasarkan id
+    if (id) {
+      const posts = await query(
+        'SELECT * FROM posts WHERE id = ?',
+        [id]
+      );
+    
       if (posts.length === 0) {
         return NextResponse.json({
           error: 'Post not found'
