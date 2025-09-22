@@ -17,6 +17,7 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
     const slug = searchParams.get('slug');
     const id = searchParams.get('id');
+    const status = searchParams.get('status');
     const page = parseInt(searchParams.get('page')) || 1;
     const limit = parseInt(searchParams.get('limit')) || 10;
     const offset = (page - 1) * limit;
@@ -68,13 +69,25 @@ export async function GET(request) {
     }
 
     // Get all posts
+    let whereClause = '';
+    let queryParams = [];
+    
+    // Add status filter if provided
+    if (status) {
+      whereClause = 'WHERE status = ?';
+      queryParams.push(status);
+    }
+    
     const posts = await query(
-      `SELECT * FROM posts ORDER BY created_at DESC LIMIT ${limit} OFFSET ${offset}`,
-      []
+      `SELECT * FROM posts ${whereClause} ORDER BY created_at DESC LIMIT ${limit} OFFSET ${offset}`,
+      queryParams
     );
 
-    // Get total count
-    const totalResult = await query('SELECT COUNT(*) as total FROM posts', []);
+    // Get total count with same filter
+    const totalResult = await query(
+      `SELECT COUNT(*) as total FROM posts ${whereClause}`, 
+      queryParams
+    );
     const total = totalResult[0].total;
 
     // Format posts

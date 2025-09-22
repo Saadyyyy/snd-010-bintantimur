@@ -28,6 +28,11 @@ export default function GaleriPage() {
 
   // State untuk preview gambar
   const [imagePreview, setImagePreview] = useState(null);
+  
+  // State untuk upload method dan file handling
+  const [uploadMethod, setUploadMethod] = useState('url');
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [uploading, setUploading] = useState(false);
 
   // Check authentication
   useEffect(() => {
@@ -72,11 +77,79 @@ export default function GaleriPage() {
     }
   };
 
+  // Handle file upload
+  const handleFileUpload = async (file) => {
+    if (!file) return null;
+
+    setUploading(true);
+    try {
+      const uploadFormData = new FormData();
+      uploadFormData.append('file', file);
+
+      const response = await fetch('/api/upload/galeri', {
+        method: 'POST',
+        body: uploadFormData,
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        return data.data.url;
+      } else {
+        throw new Error(data.error || 'Upload failed');
+      }
+    } catch (error) {
+      console.error('Upload error:', error);
+      throw error;
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  // Handle file selection
+  const handleFileSelect = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      // Validate file type
+      const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+      if (!validTypes.includes(file.type)) {
+        setError('Format file tidak didukung. Gunakan JPG, PNG, GIF, atau WebP.');
+        return;
+      }
+
+      // Validate file size (max 10MB)
+      const maxSize = 10 * 1024 * 1024; // 10MB
+      if (file.size > maxSize) {
+        setError('Ukuran file terlalu besar. Maksimal 10MB.');
+        return;
+      }
+
+      setSelectedFile(file);
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setImagePreview(e.target.result);
+      };
+      reader.readAsDataURL(file);
+      setError(''); // Clear any previous errors
+    }
+  };
+
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
     
     try {
+      let finalImage = formData.image;
+      
+      // Handle file upload if selected
+      if (uploadMethod === 'file' && selectedFile) {
+        finalImage = await handleFileUpload(selectedFile);
+      }
+
+      const submitData = {
+        ...formData,
+        image: finalImage
+      };
       const url = editingGaleri 
         ? `/api/admin/galeri/${editingGaleri.id}`
         : '/api/admin/galeri';
@@ -88,7 +161,7 @@ export default function GaleriPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(submitData),
       });
 
       const data = await response.json();
@@ -102,6 +175,8 @@ export default function GaleriPage() {
           category_galery_id: ''
         });
         setImagePreview(null);
+        setSelectedFile(null);
+        setUploadMethod('url');
         fetchGaleriData();
       } else {
         setError(data.error || 'Terjadi kesalahan');
@@ -145,6 +220,8 @@ export default function GaleriPage() {
       category_galery_id: galeri.category_galery_id || ''
     });
     setImagePreview(galeri.image);
+    setUploadMethod('url');
+    setSelectedFile(null);
     setShowModal(true);
   };
 
@@ -157,6 +234,8 @@ export default function GaleriPage() {
       category_galery_id: ''
     });
     setImagePreview(null);
+    setUploadMethod('url');
+    setSelectedFile(null);
     setShowModal(true);
   };
 
@@ -477,24 +556,77 @@ export default function GaleriPage() {
                 />
               </div>
 
-              {/* Image URL */}
+              {/* Image Upload */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  URL Gambar <span className="text-red-500">*</span>
+                  Gambar <span className="text-red-500">*</span>
                 </label>
-                <input
-                  type="url"
-                  required
-                  value={formData.image}
-                  onChange={(e) => {
-                    setFormData({...formData, image: e.target.value});
-                    setImagePreview(e.target.value);
-                  }}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white transition-all duration-200 text-black"
-                  placeholder="https://example.com/image.jpg"
-                />
+                
+                {/* Upload Method Selection */}
+                <div className="flex space-x-4 mb-4">
+                  <label className="flex items-center">
+                    <input
+                      type="radio"
+                      value="url"
+                      checked={uploadMethod === 'url'}
+                      onChange={(e) => setUploadMethod(e.target.value)}
+                      className="mr-2"
+                    />
+                    URL Gambar
+                  </label>
+                  <label className="flex items-center">
+                    <input
+                      type="radio"
+                      value="file"
+                      checked={uploadMethod === 'file'}
+                      onChange={(e) => setUploadMethod(e.target.value)}
+                      className="mr-2"
+                    />
+                    Upload File
+                  </label>
+                </div>
+
+                {/* URL Input */}
+                {uploadMethod === 'url' && (
+                  <input
+                    type="url"
+                    required={uploadMethod === 'url'}
+                    value={formData.image}
+                    onChange={(e) => {
+                      setFormData({...formData, image: e.target.value});
+                      setImagePreview(e.target.value);
+                    }}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white transition-all duration-200 text-black"
+                    placeholder="https://example.com/image.jpg"
+                  />
+                )}
+
+                {/* File Upload */}
+                {uploadMethod === 'file' && (
+                  <div>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleFileSelect}
+                      required={uploadMethod === 'file' && !editingGaleri}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white transition-all duration-200 text-black"
+                    />
+                    {uploading && (
+                      <div className="mt-2 text-sm text-blue-600 flex items-center">
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600 mr-2"></div>
+                        Mengupload gambar...
+                      </div>
+                    )}
+                    <p className="mt-2 text-sm text-gray-500">
+                      Format yang didukung: JPG, PNG, GIF, WebP. Maksimal 10MB.
+                    </p>
+                  </div>
+                )}
+
+                {/* Image Preview */}
                 {imagePreview && (
-                  <div className="mt-3">
+                  <div className="mt-4">
+                    <p className="text-sm font-medium text-gray-700 mb-2">Preview:</p>
                     <img
                       src={imagePreview}
                       alt="Preview"

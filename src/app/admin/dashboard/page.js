@@ -86,7 +86,6 @@ export default function AdminDashboard() {
           <div className="text-center">
             <div className="relative">
               <div className="animate-spin rounded-full h-16 w-16 border-4 border-blue-200 border-t-blue-600 mx-auto"></div>
-              <div className="absolute inset-0 rounded-full h-16 w-16 border-4 border-transparent border-r-purple-600 animate-spin" style={{animationDirection: 'reverse', animationDuration: '1.5s'}}></div>
             </div>
             <p className="mt-6 text-gray-600 font-medium">Memuat dashboard...</p>
           </div>
