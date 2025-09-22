@@ -10,13 +10,13 @@ export async function GET(request) {
     
     const offset = (page - 1) * limit;
     
-    // Build WHERE clause
+    // Build WHERE clause and parameters
     let whereClause = 'WHERE g.deleted_at IS NULL';
     let queryParams = [];
     
     if (category_id) {
       whereClause += ' AND g.category_galery_id = ?';
-      queryParams.push(category_id);
+      queryParams.push(parseInt(category_id));
     }
     
     if (search) {
@@ -36,7 +36,7 @@ export async function GET(request) {
     const countResult = await query(countQuery, queryParams);
     const total = countResult[0].total;
     
-    // Get data with pagination
+    // Get data with pagination - use separate query without complex joins if needed
     const dataQuery = `
       SELECT 
         g.id,
@@ -51,11 +51,11 @@ export async function GET(request) {
       LEFT JOIN category_galery c ON g.category_galery_id = c.id
       ${whereClause}
       ORDER BY g.created_at DESC
-      LIMIT ? OFFSET ?
+      LIMIT ${limit} OFFSET ${offset}
     `;
     
-    console.log('Data query:', dataQuery, [...queryParams, limit, offset]);
-    const result = await query(dataQuery, [...queryParams, limit, offset]);
+    console.log('Data query:', dataQuery, queryParams);
+    const result = await query(dataQuery, queryParams);
     console.log('Query result:', result);
     
     return Response.json({

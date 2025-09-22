@@ -31,8 +31,8 @@ export default function HeroSection() {
               
               <p className="text-2xl md:text-3xl text-gray-600 leading-relaxed font-light max-w-2xl">
                 Membangun generasi cerdas dan berkarakter melalui pendidikan berkualitas dengan 
-                <span className="text-blue-600 font-medium">pendekatan modern</span> dan 
-                <span className="text-indigo-600 font-medium">inovatif</span>.
+                <span className="text-blue-600 font-medium">pendekatan modern </span>  dan
+                <span className="text-indigo-600 font-medium"> inovatif</span>.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-6 pt-6">

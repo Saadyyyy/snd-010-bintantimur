@@ -7,112 +7,45 @@ export default function Ekstrakurikuler() {
   const ekstrakurikulerData = [
     {
       id: 1,
-      nama: 'Marching Band',
-      kategori: 'seni',
-      deskripsi: 'Kegiatan musik dan parade yang melatih kekompakan, disiplin, dan kreativitas siswa dalam bermusik',
-      jadwal: 'Senin & Kamis 15:00-17:00',
-      pembina: 'Pak Ahmad Mustofa',
-      prestasi: 'Juara 2 Lomba Marching Band Tingkat Kabupaten 2023',
-      foto: '/school.png',
-      icon: 'M9 19V6l12-1v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-1'
-    },
-    {
-      id: 2,
-      nama: 'Seni Bela Diri',
-      kategori: 'olahraga',
-      deskripsi: 'Melatih kedisiplinan, kepercayaan diri, dan kemampuan bela diri siswa melalui karate dan pencak silat',
-      jadwal: 'Selasa & Jumat 15:30-17:00',
-      pembina: 'Bu Sari Dewi',
-      prestasi: 'Juara 1 Karate Tingkat Provinsi 2023',
-      foto: '/school.png',
-      icon: 'M12 2l3.09 6.26L22 9l-5 4.87L18.18 22 12 18.27 5.82 22 7 13.87 2 9l6.91-.74L12 2z'
-    },
-    {
-      id: 3,
-      nama: 'Sepak Bola',
-      kategori: 'olahraga',
-      deskripsi: 'Mengembangkan kemampuan bermain sepak bola, kerjasama tim, dan sportivitas siswa',
-      jadwal: 'Rabu & Sabtu 15:00-17:00',
-      pembina: 'Pak Budi Santoso',
-      prestasi: 'Juara 3 Liga Pelajar Kabupaten 2023',
-      foto: '/school.png',
-      icon: 'M8 12a4 4 0 118 0 4 4 0 01-8 0zm4-6a6 6 0 100 12 6 6 0 000-12z'
-    },
-    {
-      id: 4,
-      nama: 'Renang',
-      kategori: 'olahraga',
-      deskripsi: 'Melatih teknik renang yang benar dan meningkatkan kebugaran jasmani siswa',
-      jadwal: 'Kamis 14:00-16:00',
-      pembina: 'Bu Lisa Pratiwi',
-      prestasi: 'Juara 2 Renang Gaya Bebas Tingkat Kota 2023',
-      foto: '/school.png',
-      icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'
-    },
-    {
-      id: 5,
       nama: 'Pramuka',
       kategori: 'karakter',
       deskripsi: 'Membentuk karakter kepemimpinan, kemandirian, dan cinta alam melalui kegiatan kepramukaan',
       jadwal: 'Jumat 14:00-16:00',
       pembina: 'Pak Eko Prasetyo',
-      prestasi: 'Juara 1 Lomba Pionering Tingkat Kabupaten 2023',
       foto: '/school.png',
       icon: 'M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7l2-7z'
     },
     {
-      id: 6,
-      nama: 'Tari Tradisional',
+      id: 2,
+      nama: 'Drumband',
       kategori: 'seni',
-      deskripsi: 'Melestarikan budaya daerah melalui pembelajaran tari tradisional Melayu dan Nusantara',
+      deskripsi: 'Kegiatan musik dan parade yang melatih kekompakan, disiplin, dan kreativitas siswa dalam bermusik',
+      jadwal: 'Senin & Kamis 15:00-17:00',
+      pembina: 'Pak Ahmad Mustofa',
+      foto: '/school.png',
+      icon: 'M9 19V6l12-1v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-1'
+    },
+    {
+      id: 3,
+      nama: 'Marawis',
+      kategori: 'seni',
+      deskripsi: 'Kegiatan seni musik tradisional Islam yang mengembangkan nilai-nilai religius dan keterampilan bermusik',
       jadwal: 'Selasa & Kamis 15:00-16:30',
       pembina: 'Bu Ratna Sari',
-      prestasi: 'Juara 1 Festival Tari Tradisional Tingkat Provinsi 2023',
-      foto: '/school.png',
-      icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z'
-    },
-    {
-      id: 7,
-      nama: 'Paduan Suara',
-      kategori: 'seni',
-      deskripsi: 'Mengembangkan bakat bernyanyi dan harmonisasi suara dalam kelompok paduan suara sekolah',
-      jadwal: 'Senin & Rabu 15:30-17:00',
-      pembina: 'Bu Maya Indira',
-      prestasi: 'Juara 2 Lomba Paduan Suara Tingkat Kabupaten 2023',
       foto: '/school.png',
       icon: 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z'
-    },
-    {
-      id: 8,
-      nama: 'Robotika',
-      kategori: 'teknologi',
-      deskripsi: 'Mengenalkan teknologi robotika dan programming untuk mengembangkan kemampuan STEM siswa',
-      jadwal: 'Sabtu 09:00-11:00',
-      pembina: 'Pak Dedi Kurniawan',
-      prestasi: 'Juara 3 Kompetisi Robotika Tingkat Nasional 2023',
-      foto: '/school.png',
-      icon: 'M12 2l3.09 6.26L22 9l-5 4.87L18.18 22 12 18.27 5.82 22 7 13.87 2 9l6.91-.74L12 2z'
     }
   ];
 
   const categories = [
     { id: 'semua', name: 'Semua Kegiatan', icon: 'M4 6h16M4 12h16M4 18h16' },
     { id: 'seni', name: 'Seni & Budaya', icon: 'M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2h3a1 1 0 011 1v2a1 1 0 01-1 1h-1v10a2 2 0 01-2 2H7a2 2 0 01-2-2V8H4a1 1 0 01-1-1V5a1 1 0 011-1h3z' },
-    { id: 'olahraga', name: 'Olahraga', icon: 'M8 12a4 4 0 118 0 4 4 0 01-8 0zm4-6a6 6 0 100 12 6 6 0 000-12z' },
-    { id: 'karakter', name: 'Pembentukan Karakter', icon: 'M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7l2-7z' },
-    { id: 'teknologi', name: 'Teknologi', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' }
+    { id: 'karakter', name: 'Pembentukan Karakter', icon: 'M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7l2-7z' }
   ];
 
   const filteredEkstrakurikuler = selectedCategory === 'semua' 
     ? ekstrakurikulerData 
     : ekstrakurikulerData.filter(item => item.kategori === selectedCategory);
-
-  const getKondisiColor = (prestasi) => {
-    if (prestasi.includes('Juara 1')) return 'text-green-600 bg-green-100';
-    if (prestasi.includes('Juara 2')) return 'text-blue-600 bg-blue-100';
-    if (prestasi.includes('Juara 3')) return 'text-orange-600 bg-orange-100';
-    return 'text-gray-600 bg-gray-100';
-  };
 
   return (
     <section id="ekstrakurikuler" className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 relative overflow-hidden">
@@ -131,7 +64,7 @@ export default function Ekstrakurikuler() {
             EKSTRAKURIKULER
           </h2>
           <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed font-light">
-            Ada banyak kegiatan ekstrakurikuler yang dapat mengembangkan minat siswa beberapa diantaranya yaitu Marching Band, Seni Bela Diri, Sepak Bola, Renang DLL.
+            Ada beberapa kegiatan ekstrakurikuler yang dapat mengembangkan minat siswa yaitu Pramuka, Drumband, dan Marawis.
           </p>
         </div>
 
@@ -186,11 +119,6 @@ export default function Ekstrakurikuler() {
 
               {/* Content */}
               <div className="p-6">
-                <div className="mb-4">
-                  <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${getKondisiColor(item.prestasi)}`}>
-                    🏆 {item.prestasi.split(' ').slice(0, 2).join(' ')}
-                  </span>
-                </div>
                 
                 <p className="text-gray-600 text-sm leading-relaxed mb-4 group-hover:text-gray-700 transition-colors duration-300">
                   {item.deskripsi}
@@ -210,10 +138,6 @@ export default function Ekstrakurikuler() {
                     <span>{item.pembina}</span>
                   </div>
                 </div>
-                
-                <button className="w-full mt-6 bg-gradient-to-r from-blue-500 to-indigo-500 text-white py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-indigo-600 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
-                  Lihat Detail
-                </button>
               </div>
             </div>
           ))}
@@ -233,7 +157,7 @@ export default function Ekstrakurikuler() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
               </div>
-              <div className="text-3xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors duration-300">250+</div>
+              <div className="text-3xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors duration-300">90+</div>
               <div className="text-gray-600 font-medium">Siswa Aktif</div>
             </div>
             

@@ -9,9 +9,9 @@ export default function SaranaPrasarana() {
       id: 1,
       nama: 'Ruang Kelas',
       kategori: 'akademik',
-      deskripsi: 'Ruang kelas yang nyaman dan dilengkapi dengan fasilitas pembelajaran modern',
-      jumlah: '12 Ruang',
-      kondisi: 'Baik',
+      deskripsi: 'Ruang kelas yang nyaman dan dilengkapi dengan fasilitas pembelajaran modern untuk siswa kelas 1-6',
+      jumlah: '11 Ruang',
+      kondisi: 'Sangat Baik',
       foto: '/school.png',
       icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4'
     },
@@ -19,7 +19,7 @@ export default function SaranaPrasarana() {
       id: 2,
       nama: 'Perpustakaan',
       kategori: 'akademik',
-      deskripsi: 'Perpustakaan dengan koleksi buku yang lengkap dan ruang baca yang nyaman',
+      deskripsi: 'Perpustakaan dengan koleksi buku yang lengkap dan ruang baca yang nyaman untuk siswa dan guru',
       jumlah: '1 Ruang',
       kondisi: 'Sangat Baik',
       foto: '/school.png',
@@ -27,61 +27,41 @@ export default function SaranaPrasarana() {
     },
     {
       id: 3,
-      nama: 'Laboratorium Komputer',
-      kategori: 'teknologi',
-      deskripsi: 'Lab komputer dengan perangkat terbaru untuk pembelajaran teknologi informasi',
+      nama: 'Ruang Majelis Guru',
+      kategori: 'akademik',
+      deskripsi: 'Ruang khusus untuk rapat dan pertemuan majelis guru dalam membahas kegiatan pembelajaran',
       jumlah: '1 Ruang',
-      kondisi: 'Baik',
+      kondisi: 'Sangat Baik',
       foto: '/school.png',
-      icon: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z'
+      icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
     },
     {
       id: 4,
-      nama: 'Lapangan Olahraga',
-      kategori: 'olahraga',
-      deskripsi: 'Lapangan serbaguna untuk berbagai aktivitas olahraga dan kegiatan sekolah',
-      jumlah: '1 Lapangan',
-      kondisi: 'Baik',
+      nama: 'Ruang Kepala Sekolah',
+      kategori: 'administrasi',
+      deskripsi: 'Ruang kerja kepala sekolah untuk menjalankan tugas administrasi dan kepemimpinan sekolah',
+      jumlah: '1 Ruang',
+      kondisi: 'Sangat Baik',
       foto: '/school.png',
-      icon: 'M13 10V3L4 14h7v7l9-11h-7z'
+      icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z'
     },
     {
       id: 5,
-      nama: 'Ruang UKS',
-      kategori: 'kesehatan',
-      deskripsi: 'Unit Kesehatan Sekolah dengan fasilitas P3K dan perawatan kesehatan siswa',
-      jumlah: '1 Ruang',
+      nama: 'WC Siswa',
+      kategori: 'penunjang',
+      deskripsi: 'Fasilitas toilet khusus untuk siswa yang bersih dan terawat dengan baik',
+      jumlah: '4 Unit',
       kondisi: 'Sangat Baik',
       foto: '/school.png',
-      icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z'
+      icon: 'M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z'
     },
     {
       id: 6,
-      nama: 'Kantin Sekolah',
+      nama: 'WC Guru',
       kategori: 'penunjang',
-      deskripsi: 'Kantin sehat dengan menu bergizi untuk siswa dan guru',
-      jumlah: '1 Ruang',
-      kondisi: 'Baik',
-      foto: '/school.png',
-      icon: 'M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17M17 13v4a2 2 0 01-2 2H9a2 2 0 01-2-2v-4m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01'
-    },
-    {
-      id: 7,
-      nama: 'Mushola',
-      kategori: 'ibadah',
-      deskripsi: 'Tempat ibadah yang nyaman untuk kegiatan keagamaan siswa dan guru',
-      jumlah: '1 Ruang',
+      deskripsi: 'Fasilitas toilet khusus untuk guru dan staff yang bersih dan nyaman',
+      jumlah: '2 Unit',
       kondisi: 'Sangat Baik',
-      foto: '/school.png',
-      icon: 'M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0'
-    },
-    {
-      id: 8,
-      nama: 'Toilet',
-      kategori: 'penunjang',
-      deskripsi: 'Fasilitas sanitasi yang bersih dan terawat untuk siswa dan guru',
-      jumlah: '6 Unit',
-      kondisi: 'Baik',
       foto: '/school.png',
       icon: 'M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z'
     }
@@ -90,8 +70,7 @@ export default function SaranaPrasarana() {
   const categories = [
     { id: 'semua', nama: 'Semua Fasilitas', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
     { id: 'akademik', nama: 'Akademik', icon: 'M12 14l9-5-9-5-9 5 9 5z M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z' },
-    { id: 'teknologi', nama: 'Teknologi', icon: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z' },
-    { id: 'olahraga', nama: 'Olahraga', icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
+    { id: 'administrasi', nama: 'Administrasi', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' },
     { id: 'penunjang', nama: 'Penunjang', icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4' }
   ];
 
@@ -188,13 +167,6 @@ export default function SaranaPrasarana() {
                     </span>
                   </div>
                 </div>
-
-                {/* Action Button */}
-                <div className="mt-6 pt-4 border-t border-gray-100">
-                  <button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 px-4 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105">
-                    Lihat Detail
-                  </button>
-                </div>
               </div>
             </div>
           ))}
@@ -209,7 +181,7 @@ export default function SaranaPrasarana() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
               </div>
-              <div className="text-3xl font-bold text-gray-800 mb-2">12</div>
+              <div className="text-3xl font-bold text-gray-800 mb-2">11</div>
               <div className="text-gray-600 font-medium">Ruang Kelas</div>
             </div>
             
@@ -229,7 +201,7 @@ export default function SaranaPrasarana() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <div className="text-3xl font-bold text-gray-800 mb-2">8</div>
+              <div className="text-3xl font-bold text-gray-800 mb-2">6</div>
               <div className="text-gray-600 font-medium">Jenis Fasilitas</div>
             </div>
             

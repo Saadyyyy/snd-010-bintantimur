@@ -34,6 +34,7 @@ export default function BlogPage() {
   const [uploading, setUploading] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [tagInput, setTagInput] = useState('');
+  const [submitAction, setSubmitAction] = useState('draft'); // 'draft' or 'publish'
 
   // Check authentication
   useEffect(() => {
@@ -114,11 +115,12 @@ export default function BlogPage() {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e, action = 'draft') => {
     e.preventDefault();
     
     try {
       setLoading(true);
+      setSubmitAction(action); // Set action yang sedang diproses
       
       let finalThumbnail = formData.thumbnail;
       
@@ -130,7 +132,9 @@ export default function BlogPage() {
       const submitData = {
         ...formData,
         thumbnail: finalThumbnail,
-        tags: formData.tags.length > 0 ? formData.tags : null
+        tags: formData.tags.length > 0 ? formData.tags : null,
+        status: action, // Set status berdasarkan button yang diklik
+        published_at: action === 'publish' ? new Date().toISOString() : null
       };
 
       const url = editingBlog ? `/api/posts?id=${editingBlog.id}` : '/api/posts';
@@ -150,7 +154,9 @@ export default function BlogPage() {
         setShowModal(false);
         resetForm();
         fetchBlogData();
-        alert(editingBlog ? 'Blog berhasil diperbarui!' : 'Blog berhasil ditambahkan!');
+        const actionText = action === 'publish' ? 'dipublikasi' : 'disimpan sebagai draft';
+        const updateText = editingBlog ? 'diperbarui' : 'ditambahkan';
+        alert(`Blog berhasil ${updateText} dan ${actionText}!`);
       } else {
         alert(data.error || 'Terjadi kesalahan');
       }
@@ -159,6 +165,7 @@ export default function BlogPage() {
       alert('Terjadi kesalahan saat menyimpan blog');
     } finally {
       setLoading(false);
+      setSubmitAction('draft'); // Reset ke default
     }
   };
 
@@ -744,12 +751,49 @@ export default function BlogPage() {
                 >
                   Batal
                 </button>
+                
+                {/* Save as Draft Button */}
                 <button
-                  type="submit"
+                  type="button"
+                  onClick={(e) => handleSubmit(e, 'draft')}
                   disabled={loading || uploading}
-                  className="flex-1 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  {loading || uploading ? 'Menyimpan...' : (editingBlog ? 'Perbarui Blog' : 'Simpan Blog')}
+                  {loading && submitAction === 'draft' ? (
+                    <>
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                      Menyimpan...
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                      </svg>
+                      Simpan Draft
+                    </>
+                  )}
+                </button>
+                
+                {/* Publish Button */}
+                <button
+                  type="button"
+                  onClick={(e) => handleSubmit(e, 'publish')}
+                  disabled={loading || uploading}
+                  className="flex-1 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                >
+                  {loading && submitAction === 'publish' ? (
+                    <>
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                      Mempublikasi...
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                      </svg>
+                      Publikasi
+                    </>
+                  )}
                 </button>
               </div>
             </form>
